@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torre Lorenzo — Property Listings</title>
+<style>
+  :root{
+    --maroon:#7a1f2b;
+    --gold:#b8935a;
+    --dark:#2b2320;
+    --bg:#faf7f3;
+    --card:#ffffff;
+    --muted:#767068;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Georgia', 'Times New Roman', serif;
+    background:var(--bg);
+    color:var(--dark);
+    line-height:1.55;
+  }
+  header{
+    background:var(--maroon);
+    color:#fff;
+    padding:40px 20px;
+    text-align:center;
+  }
+  header h1{
+    font-size:2.2rem;
+    letter-spacing:1px;
+    font-weight:normal;
+  }
+  header p{
+    margin-top:10px;
+    font-family:Arial, sans-serif;
+    color:#f1dcc9;
+    font-size:0.95rem;
+  }
+  .contact-bar{
+    background:var(--gold);
+    color:#2b2320;
+    text-align:center;
+    padding:10px;
+    font-family:Arial, sans-serif;
+    font-size:0.9rem;
+  }
+  .contact-bar a{color:#2b2320;font-weight:bold;text-decoration:none;}
+  main{
+    max-width:1100px;
+    margin:0 auto;
+    padding:30px 20px 60px;
+  }
+  .filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:30px;
+    font-family:Arial, sans-serif;
+  }
+  .filters button{
+    padding:8px 16px;
+    border:1px solid var(--maroon);
+    background:#fff;
+    color:var(--maroon);
+    border-radius:20px;
+    cursor:pointer;
+    font-size:0.85rem;
+    transition:.2s;
+  }
+  .filters button.active, .filters button:hover{
+    background:var(--maroon);
+    color:#fff;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+    gap:22px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    border:1px solid #eee;
+    display:flex;
+    flex-direction:column;
+  }
+  .card-body{
+    padding:18px 20px 22px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  .card h2{
+    font-size:1.15rem;
+    color:var(--maroon);
+    margin-bottom:4px;
+    font-weight:normal;
+  }
+  .location{
+    font-family:Arial, sans-serif;
+    font-size:0.8rem;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .tags{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .tag{
+    font-family:Arial, sans-serif;
+    font-size:0.72rem;
+    padding:4px 10px;
+    border-radius:12px;
+    font-weight:bold;
+  }
+  .tag.category{
+    background:#efe6da;
+    color:#6b5a3e;
+  }
+  .status{
+    background:#e9f3ea;
+    color:#2f6b3a;
+  }
+  .status.presell{background:#fdf1de;color:#96650f;}
+  .status.construction{background:#e7edf7;color:#33528f;}
+  .status.open{background:#e9f3ea;color:#2f6b3a;}
+  .status.rfo{background:#efe6f4;color:#6a3d8f;}
+  .desc{
+    font-size:0.88rem;
+    color:#4a4038;
+    margin-bottom:12px;
+  }
+  .amenities{
+    font-family:Arial, sans-serif;
+    font-size:0.78rem;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .amenities b{
+    display:block;
+    color:var(--dark);
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    margin-bottom:4px;
+  }
+  .card a.cta{
+    margin-top:auto;
+    display:inline-block;
+    text-align:center;
+    background:var(--maroon);
+    color:#fff;
+    text-decoration:none;
+    padding:10px;
+    border-radius:5px;
+    font-family:Arial, sans-serif;
+    font-size:0.85rem;
+    transition:.2s;
+  }
+  .card a.cta:hover{background:#5e1620;}
+  footer{
+    background:var(--dark);
+    color:#cfc7bd;
+    text-align:center;
+    padding:24px;
+    font-family:Arial, sans-serif;
+    font-size:0.82rem;
+  }
+  footer a{color:#e8c9a0;}
+  .note{
+    max-width:1100px;
+    margin:0 auto 20px;
+    padding:0 20px;
+    font-family:Arial, sans-serif;
+    font-size:0.8rem;
+    color:var(--muted);
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Torre Lorenzo Development Corporation</h1>
+  <p>Premium residential, leasing, hospitality &amp; commercial properties across the Philippines</p>
+</header>
+
+<div class="contact-bar">
+  📍 2263 Chino Roces Avenue Extension, Makati City &nbsp;|&nbsp; 📞 <a href="tel:+63289670900">+632 8967-0900</a> &nbsp;|&nbsp; ✉️ <a href="mailto:torreinquiry@torrelorenzo.com">torreinquiry@torrelorenzo.com</a>
+</div>
+
+<main>
+  <p class="note">All 21 properties currently listed on torrelorenzo.com, with real addresses, descriptions, and amenities pulled from each property's page (July 2026). Unit pricing isn't published online — click "View Property" or contact the number/email above for rates and availability.</p>
+
+  <div class="filters" id="filters">
+    <button class="active" data-filter="all">All Properties</button>
+    <button data-filter="Residential">Residential</button>
+    <button data-filter="Leasing">Leasing</button>
+    <button data-filter="Hospitality">Hospitality</button>
+    <button data-filter="Commercial">Commercial</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <!-- Cards injected by JS -->
+  </div>
+</main>
+
+<footer>
+  © 2026 Torre Lorenzo Development Corporation. All rights reserved. &nbsp;|&nbsp;
+  <a href="https://www.torrelorenzo.com" target="_blank">www.torrelorenzo.com</a>
+</footer>
+
+<script>
+const properties = [
+  {name:"1Torre Lorenzo", location:"Taft Avenue, Manila City", status:"Ready for Occupancy", category:"Commercial",
+   desc:"Torre Lorenzo's first university residence, a 21-storey tower along Taft Avenue that helped pioneer premium student housing in the country.",
+   amenities:"Fitness center, study hall, function room, swimming pool",
+   url:"https://www.torrelorenzo.com/properties/1torre-lorenzo"},
+
+  {name:"2Torre Lorenzo", location:"Taft Avenue, Manila", status:"Ready for Occupancy", category:"Commercial",
+   desc:"A move-in-ready tower directly across De La Salle University Manila, with studio, 1BR, and 2BR units built for students, young professionals, and small families.",
+   amenities:"Swimming pool, fitness center, resident's lounge, sky lounge, meeting room",
+   url:"https://www.torrelorenzo.com/properties/2torre-lorenzo"},
+
+  {name:"3Torre Lorenzo", location:"P. Ocampo St., Malate, Manila", status:"Ready for Occupancy", category:"Commercial",
+   desc:"A ready-for-occupancy tower in the university belt near DLSU, DLS-CSB, and St. Scholastica's, with easy reach to Makati and Pasay business districts.",
+   amenities:"2-level fitness center, lap pool, children's pool, garden terrace, discussion rooms, sky lounge, paw park",
+   url:"https://www.torrelorenzo.com/properties/3torre-lorenzo"},
+
+  {name:"Adria at Tierra Lorenzo Lipa", location:"Altamirano St., Lipa City, Batangas", status:"Ready for Occupancy", category:"Leasing",
+   desc:"The first completed residential tower within the Tierra Lorenzo Lipa mixed-use complex, offering 1BR and 2BR units with flexible payment terms.",
+   amenities:"Recreational swimming pool, children's pool, fitness center, pavilion, children's playground",
+   url:"https://www.torrelorenzo.com/properties/adria-at-tierra-lorenzo-lipa"},
+
+  {name:"Ciudades Business Park", location:"Mandug Rd, Davao City", status:"Under Construction", category:"Commercial",
+   desc:"A master-planned business park in Mandug for BPO, warehousing, and light industrial use such as packaging, assembly, and manufacturing.",
+   amenities:"Integrated commercial and industrial spaces, on-site key establishments",
+   url:"https://www.torrelorenzo.com/properties/ciudades-business-park"},
+
+  {name:"Crest Suites at Tierra Davao", location:"Tierra Davao, Davao City", status:"Pre-Selling", category:"Hospitality",
+   desc:"A pre-selling hospitality investment property in Davao aimed at travelers and investors, riding the city's growing tourism demand.",
+   amenities:"Fitness center, function rooms, gazebo, jogging path, yoga garden, pet park, swimming pool, children's pool",
+   url:"https://www.torrelorenzo.com/properties/crest-suites"},
+
+  {name:"Crown Residences at Tierra Davao", location:"Maryknoll Dr, Buhangin, Davao City", status:"Pre-Selling", category:"Residential",
+   desc:"A pre-selling residential tower in one of Davao's sought-after communities, combining modern finishes with a prestigious address.",
+   amenities:"Fitness center, function rooms, gazebo, jogging path, yoga garden, pet park, swimming pool, children's pool",
+   url:"https://www.torrelorenzo.com/properties/crown-residences-at-tierra-davao"},
+
+  {name:"dusitD2 Davao", location:"Tierra Davao, Davao City", status:"Now Open", category:"Hospitality",
+   desc:"Davao's first five-star residential-and-hotel development, run with Dusit International, blending Filipino and Thai hospitality about 20 minutes from the airport.",
+   amenities:"Swimming pool, DFit fitness centre, Namm Spa, Kids Club, 24-hour in-room dining",
+   url:"https://www.torrelorenzo.com/properties/dusitd2-davao"},
+
+  {name:"Dusit Princess Lipa", location:"Altamirano St., Lipa City, Batangas", status:"Under Construction", category:"Hospitality",
+   desc:"An international hotel under construction in partnership with Dusit International, bringing Filipino-Thai hospitality standards to Batangas.",
+   amenities:"Full-service hotel amenities (details upon completion)",
+   url:"https://www.torrelorenzo.com/properties/dusit-princess-lipa"},
+
+  {name:"Dusit Thani Lubi Plantation Resort", location:"Pindasan, Mabini, Davao de Oro", status:"Now Open", category:"Hospitality",
+   desc:"An island resort in the Davao Gulf with five-star villas, private beach access, water sports, and dining, minutes from Dusit Thani Residence Davao.",
+   amenities:"Sports facility, wellness center, private beach, villas",
+   url:"https://www.torrelorenzo.com/properties/dusit-thani-lubi-plantation-resort"},
+
+  {name:"Dusit Thani Residence Davao", location:"Tierra Davao, Davao City", status:"Now Open", category:"Hospitality",
+   desc:"Davao's first five-star residential-and-hotel property, award-winning for its design and condo living, with ocean and skyline views near the SMX Convention Center.",
+   amenities:"Exclusive pool & gym, Siam Lounge, Madayaw Café, Namm Spa, DFit Gym, Kid's Club, ballrooms",
+   url:"https://www.torrelorenzo.com/properties/dusit-thani-residence-davao"},
+
+  {name:"Gallery at Torre Lorenzo Loyola", location:"Rosa Alvero St. cor. Esteban Abada St, Loyola Heights, QC", status:"Pre-Selling", category:"Residential",
+   desc:"The third and most exclusive tower in the Torre Lorenzo Loyola development, offering limited, higher-privacy 2BR and 3BR family residences.",
+   amenities:"Swimming pool, children's pool, function room, fitness center, paw park, EV charging, resident's lounge",
+   url:"https://www.torrelorenzo.com/properties/gallery-at-torre-lorenzo-loyola"},
+
+  {name:"lyf Malate Manila", location:"Malate, Manila City", status:"Now Open", category:"Hospitality",
+   desc:"The Philippines' first lyf-branded co-living property by Ascott, built for digital nomads and creatives who want community-driven, curated living spaces.",
+   amenities:"Coworking lounge, social launderette, social kitchen, rooftop, private working nooks",
+   url:"https://www.torrelorenzo.com/properties/lyf-malate-manila"},
+
+  {name:"Merano at Tierra Lorenzo Lipa", location:"Altamirano St., Lipa City, Batangas", status:"Pre-Selling", category:"Leasing",
+   desc:"An upcoming 10-storey residential tower in the Tierra Lorenzo Lipa complex, offering studio, 1BR, and 2BR units alongside sister tower Adria.",
+   amenities:"Recreational swimming pool, children's pool, fitness center, pavilion, children's playground",
+   url:"https://www.torrelorenzo.com/properties/merano-at-tierra-lorenzo-lipa"},
+
+  {name:"The Residences Torre Lorenzo Malate", location:"Malvar cor. Vasquez Sts, Malate, Manila", status:"Ready for Occupancy", category:"Residential",
+   desc:"A ready-for-occupancy tower in Old Manila's Malate district, once a residential enclave for the elite thanks to its proximity to Manila Bay.",
+   amenities:"Swimming pool, discussion room, fitness center, resident's lounge, sky lounge, sky garden, paw park",
+   url:"https://www.torrelorenzo.com/properties/the-residences-torre-lorenzo-malate"},
+
+  {name:"The Suites Torre Lorenzo Malate", location:"Malvar cor. Vasquez Sts, Malate, Manila", status:"Ready for Occupancy", category:"Residential",
+   desc:"A move-in-ready, semi-furnished condo minutes from shopping centers, universities, hospitals, and government offices in the heart of Manila.",
+   amenities:"Swimming pool, discussion room, fitness center, resident's lounge, sky lounge, sky garden, paw park",
+   url:"https://www.torrelorenzo.com/properties/the-suites-torre-lorenzo-malate"},
+
+  {name:"Torre Lorenzo Central", location:"Sampaloc, Manila", status:"Ready for Occupancy", category:"Commercial",
+   desc:"A ready-for-occupancy tower in Sampaloc near major universities and medical centers, offering multiple studio layouts with everyday essentials nearby.",
+   amenities:"Lap pool, fitness center, study lounge, half basketball court, function hall",
+   url:"https://www.torrelorenzo.com/properties/torre-lorenzo-central"},
+
+  {name:"Torre Lorenzo Loyola East Tower", location:"Loyola Heights, Quezon City", status:"Ready for Occupancy", category:"Residential",
+   desc:"A move-in-ready tower a five-minute walk from Ateneo de Manila University, offering studio and 1BR units for a balanced student lifestyle.",
+   amenities:"Lap pool, fitness center, paw park, meditation garden, sky garden, function & meeting rooms",
+   url:"https://www.torrelorenzo.com/properties/torre-lorenzo-loyola-east-tower"},
+
+  {name:"Torre Lorenzo Loyola West Tower", location:"Loyola Heights, Quezon City", status:"Pre-Selling", category:"Residential",
+   desc:"The second tower in the Torre Lorenzo Loyola development, offering studio and 1BR units near Ateneo and UP Diliman for student living.",
+   amenities:"Lap pool, children's pool, paw park, fitness center, outdoor lounge, function room",
+   url:"https://www.torrelorenzo.com/properties/torre-lorenzo-loyola-west-tower"},
+
+  {name:"Torre Lorenzo Sur", location:"Alabang-Zapote Rd, Las Piñas, Metro Manila", status:"Ready for Occupancy", category:"Commercial",
+   desc:"A commercial-residential hub along Alabang-Zapote Road beside Perpetual Help University, minutes from SM Center and Robinsons Las Piñas.",
+   amenities:"Resident's lounge, fitness center, swimming pool, function room",
+   url:"https://www.torrelorenzo.com/properties/torre-lorenzo-sur"},
+
+  {name:"Vertica Torre Lorenzo", location:"Sampaloc, Manila City", status:"Pre-Selling", category:"Residential",
+   desc:"A pre-selling tower in Manila's University Belt with multiple studio layouts and a 1BR option, built for secure, convenient student living.",
+   amenities:"Smart door locks, 24/7 reception intercom, on-site fitness facilities",
+   url:"https://www.torrelorenzo.com/properties/vertica"}
+];
+
+function statusClass(status){
+  if(status.includes("Pre-Selling")) return "presell";
+  if(status.includes("Under Construction")) return "construction";
+  if(status.includes("Now Open")) return "open";
+  if(status.includes("Ready")) return "rfo";
+  return "";
+}
+
+const grid = document.getElementById("grid");
+
+function render(filter){
+  grid.innerHTML = "";
+  properties
+    .filter(p => filter === "all" || p.category === filter)
+    .forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-body">
+          <h2>${p.name}</h2>
+          <div class="location">${p.location}</div>
+          <div class="tags">
+            <span class="tag category">${p.category}</span>
+            <span class="tag status ${statusClass(p.status)}">${p.status}</span>
+          </div>
+          <div class="desc">${p.desc}</div>
+          <div class="amenities"><b>Amenities</b>${p.amenities}</div>
+          <a class="cta" href="${p.url}" target="_blank" rel="noopener">View Property →</a>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+}
+
+document.getElementById("filters").addEventListener("click", e => {
+  if(e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  render(e.target.dataset.filter);
+});
+
+render("all");
+</script>
+
+</body>
+</html>
